@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
-const apiKey = process.env.GEMINI_API_KEY;
-export const ai = new GoogleGenAI({ apiKey });
+const apiKey = import.meta.env.VITE_GEMINI_API_KEY as string | undefined;
+export const getAI = () => new GoogleGenAI({ apiKey: apiKey ?? "" });
 
 export const PROJECTS = [
   {
